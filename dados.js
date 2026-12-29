@@ -15,10 +15,10 @@ export const playlist = [
   { titulo: 'Nights', artista: 'Frank Ocean', album: 'Blonde', youtube: 'r4l9bFqgMaQ', spotify: 'https://open.spotify.com/track/7eqoqGkKwgOaWNNHx90uEZ' },
   { titulo: 'It Was A Good Day', artista: 'Ice Cube', album: 'The Predator', youtube: 'h4UqMyldS7Q', spotify: 'https://open.spotify.com/track/2qOm7ukLyHUXWyR4ZWLwxA' }];
 export const redes = [
-  { nome: 'Discord', icone: 'discord', link: '' },
+  { nome: 'Discord', icone: 'discord', arroba: '@m0riaki', link: 'https://discord.com/users/1541110445786533939' },
   { nome: 'X', icone: 'x', link: '' },
   { nome: 'Instagram', icone: 'instagram', link: '' }];
-export const contato = [ /* { rotulo: 'WhatsApp', link: 'https://wa.me/55…' }, { rotulo: 'Email', link: 'mailto:…' } */ ];
+export const contato = [{ rotulo: 'Message me on Discord: @m0riaki', link: 'https://discord.com/users/1541110445786533939' } /* , { rotulo: 'Email', link: 'mailto:…' } */];
 const trabalhos = [
   { id: 'speed-kai', titulo: 'Speed Lied About The Diamonds... (Minecraft Hardcore Day 1)', texto: 'Minecraft Hardcore with Speed and Kai. Uses “All Minecraft Tools - 3D Model” by ApixCraft (CC BY 4.0).', dur: '2:52', inteiro: '9:23', short: 'Kai Hid in the Closet and His Chat Snitched', yt: { curto: 'qYqOuA5Nkd4', inteiro: '', short: 'LZk5vcslxrM' } },
   { id: 'peak', titulo: 'My Friends Left Me To Die in PEAK', texto: 'PEAK with Kreek. First to die, last hope of the group.', dur: '3:11', inteiro: '11:05', short: 'The Best PEAK Gamers Ever', yt: { curto: 'PqGg2x7lWf4', inteiro: '', short: '' } },
@@ -29,6 +29,6 @@ const trabalhos = [
   { id: 'hospital', titulo: 'My First Day at Roblox Animal Hospital', texto: 'Roblox Animal Hospital with Foltyn.', dur: '2:38', inteiro: '3:47', short: 'The Worst Doctors in Roblox', yt: { curto: '08T6_N-9Q6g', inteiro: '', short: '' } }];
 const gira = n => trabalhos.map((_, i) => trabalhos[(i + n) % trabalhos.length]);
 const emCasa = /^(localhost|127\.|192\.168\.|10\.)|\.local$/.test(globalThis.location?.hostname || '');
-export const videos = trabalhos.map((t, i) => ({ tipo: 'video', titulo: t.titulo, texto: t.texto, arquivo: `midia/${t.id}.mp4`, youtube: t.yt.curto, previa: `midia/${t.id}-previa.mp4`, duracao: t.dur, capa: `midia/${t.id}.webp?v=4277e38d`, arte: i, completo: { arquivo: emCasa ? `midia/completo/${t.id}.mp4` : '', youtube: t.yt.inteiro, duracao: t.inteiro } }));
-export const shorts = gira(4).map((t, i) => ({ tipo: 'short', titulo: t.short, texto: '', arquivo: `midia/${t.id}-short.mp4`, youtube: t.yt.short, previa: `midia/${t.id}-short-previa.mp4`, capa: `midia/${t.id}-short.webp?v=4277e38d`, mini: `midia/${t.id}-short-mini.webp?v=4277e38d`, arte: i }));
-export const thumbs = [...gira(3).map(t => ({ tipo: 'thumb', titulo: t.titulo, texto: '', previa: `midia/${t.id}-previa.mp4`, capa: `midia/${t.id}-thumb.webp?v=4277e38d`, mini: `midia/${t.id}.webp?v=4277e38d`, arte: trabalhos.indexOf(t) })), ...gira(3).map(t => ({ tipo: 'thumb', empe: true, titulo: t.short, texto: '', capa: `midia/${t.id}-short-thumb.webp?v=4277e38d`, mini: `midia/${t.id}-short-mini.webp?v=4277e38d`, arte: trabalhos.indexOf(t) }))];
+export const videos = trabalhos.map((t, i) => ({ tipo: 'video', titulo: t.titulo, texto: t.texto, arquivo: `midia/${t.id}.mp4`, youtube: t.yt.curto, previa: `midia/${t.id}-previa.mp4`, duracao: t.dur, capa: `midia/${t.id}.webp?v=3105a9ba`, arte: i, completo: { arquivo: emCasa ? `midia/completo/${t.id}.mp4` : '', youtube: t.yt.inteiro, duracao: t.inteiro } }));
+export const shorts = gira(4).map((t, i) => ({ tipo: 'short', titulo: t.short, texto: '', arquivo: `midia/${t.id}-short.mp4`, youtube: t.yt.short, previa: `midia/${t.id}-short-previa.mp4`, capa: `midia/${t.id}-short.webp?v=3105a9ba`, mini: `midia/${t.id}-short-mini.webp?v=3105a9ba`, arte: i }));
+export const thumbs = [...gira(3).map(t => ({ tipo: 'thumb', titulo: t.titulo, texto: '', previa: `midia/${t.id}-previa.mp4`, capa: `midia/${t.id}-thumb.webp?v=3105a9ba`, mini: `midia/${t.id}.webp?v=3105a9ba`, arte: trabalhos.indexOf(t) })), ...gira(3).map(t => ({ tipo: 'thumb', empe: true, titulo: t.short, texto: '', capa: `midia/${t.id}-short-thumb.webp?v=3105a9ba`, mini: `midia/${t.id}-short-mini.webp?v=3105a9ba`, arte: trabalhos.indexOf(t) }))];
