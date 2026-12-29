@@ -1,14 +1,14 @@
-import { nome, chamada } from '../dados.js?v=e342b5aa';
-import { CASCAS } from './cascas.js?v=e342b5aa';
-import { LISTAS, montar, menu } from './telas.js?v=e342b5aa';
-import { som, alterna, estaMudo } from './som.js?v=e342b5aa';
-import { montarRedes } from './redes.js?v=e342b5aa';
+import { nome, chamada } from '../dados.js?v=393c2887';
+import { CASCAS } from './cascas.js?v=393c2887';
+import { LISTAS, montar, menu } from './telas.js?v=393c2887';
+import { som, alterna, estaMudo } from './som.js?v=393c2887';
+import { montarRedes } from './redes.js?v=393c2887';
 const $ = s => document.querySelector(s), tela = $('#tela'), casca = $('#casca'), dica = $('#dica'), etq = $('#etiquetas'), barra = $('#barra'), orbe = $('#orbe'), men = $('#menu'), NOMES = { videos: 'Videos', shorts: 'Shorts', thumbs: 'Thumbnails' };
-$('#topo h1').append(Object.assign(new Image(), { src: 'img/nome.webp?v=e342b5aa', alt: nome, width: 1033, height: 240 })); $('#topo p').textContent = chamada;
+$('#topo h1').append(Object.assign(new Image(), { src: 'img/nome.webp?v=393c2887', alt: nome, width: 1033, height: 240 })); $('#topo p').textContent = chamada;
 const hora = () => { $('#hora').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }; hora(); setInterval(hora, 15000);
 const abreMenu = v => { if (men.hidden === v) som(v ? 'menu' : 'fecha'); men.hidden = !v; orbe.setAttribute('aria-expanded', v); }; menu(men, () => abreMenu(false)); orbe.onclick = () => abreMenu(men.hidden); addEventListener('pointerdown', e => { if (!men.hidden && !e.target.closest('#menu,#orbe')) abreMenu(false); });
 const bSom = $('#som'), pinta = () => { bSom.setAttribute('aria-pressed', !estaMudo()); bSom.title = estaMudo() ? 'Sound off' : 'Sound on'; }; pinta(); bSom.onclick = () => { alterna(); pinta(); };
-$('#toca').onclick = async () => { const { alternar } = await import('./playlist.js?v=e342b5aa'); abreMenu(false); alternar(); };
+$('#toca').onclick = async () => { const { alternar } = await import('./playlist.js?v=393c2887'); abreMenu(false); alternar(); };
 let sobreEl = null; addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest?.('a,button'); if (b && b !== sobreEl) som('passa'); sobreEl = b; });
 let tBalao; montarRedes($('#redes'), (b, texto) => { som('boneco'); const r = b.getBoundingClientRect(); dica.textContent = texto; dica.classList.add('on', 'balao'); dica.style.transform = `translate(${Math.max(8, Math.min(innerWidth - dica.offsetWidth - 8, r.x + r.width / 2 - dica.offsetWidth / 2))}px,${r.y - dica.offsetHeight - 8}px)`; clearTimeout(tBalao); tBalao = setTimeout(() => dica.classList.remove('on', 'balao'), 1800); });
 const demora = setTimeout(() => document.body.classList.add('atalhos'), 5000); // 3D demorando: no celular, os botões aparecem na barra para ninguém ficar esperando
@@ -16,7 +16,7 @@ const LIGA = { videos: 'pc', shorts: 'celular', thumbs: 'camera' };
 let cena = null, alvo = null, vista = null, vez = 0; const pequeno = () => innerWidth < 760 || innerHeight < 480;
 const ler = () => { const [a, n] = location.hash.slice(1).split('/'); if (!LISTAS[a]) return [null, null]; const i = parseInt(n, 10) - 1; return [a, LISTAS[a][i] ? i : null]; };
 function encaixar(r, a) { // no computador a página fica dentro da tela do aparelho; no celular ela cresce até ocupar tudo
-  const cheio = pequeno() || !r; tela.classList.toggle('cheia', cheio); casca.hidden = cheio; if (!cheio) { const [x, y, w, h] = CASCAS[a]; casca.style.cssText = `left:${r.x - x * r.w}px;top:${r.y - y * r.h}px;width:${w * r.w}px;height:${h * r.h}px;background-image:url(img/casca_${a}.webp?v=e342b5aa)`; } if (cheio) { tela.style.cssText = r ? `--c:${Math.max(0, r.y)}px ${Math.max(0, innerWidth - r.x - r.w)}px ${Math.max(0, innerHeight - r.y - r.h)}px ${Math.max(0, r.x)}px` : '--c:45% 45% 45% 45%'; } else tela.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; }
+  const cheio = pequeno() || !r; tela.classList.toggle('cheia', cheio); casca.hidden = cheio; if (!cheio) { const [x, y, w, h] = CASCAS[a]; casca.style.cssText = `left:${r.x - x * r.w}px;top:${r.y - y * r.h}px;width:${w * r.w}px;height:${h * r.h}px;background-image:url(img/casca_${a}.webp?v=393c2887)`; } if (cheio) { tela.style.cssText = r ? `--c:${Math.max(0, r.y)}px ${Math.max(0, innerWidth - r.x - r.w)}px ${Math.max(0, innerHeight - r.y - r.h)}px ${Math.max(0, r.x)}px` : '--c:45% 45% 45% 45%'; } else tela.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; }
 async function rota() {
   const [a, i] = ler(), eu = ++vez; abreMenu(false); barra.querySelectorAll('a').forEach(l => l.dataset.alvo === a ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current')); document.body.classList.toggle('dentro', !!a);
   if (a && a === alvo && vista) { som('toque'); trocar(a, i); return; }
@@ -30,7 +30,7 @@ addEventListener('hashchange', rota); addEventListener('keydown', e => { if (e.k
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (alvo && vista && cena) encaixar(cena.retangulo(alvo), alvo); }, 120); });
 try {
   if (location.search.includes('leve')) throw new Error('versão leve pedida no endereço');
-  const { criarCena } = await import('./cena.js?v=e342b5aa'), et = {}; let px = 0, py = 0, passou = null, some = 0, ate = 0; addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, true);
+  const { criarCena } = await import('./cena.js?v=393c2887'), et = {}; let px = 0, py = 0, passou = null, some = 0, ate = 0; addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, true);
   for (const a in NOMES) { const l = et[a] = document.createElement('a'); l.href = '#' + a; l.innerHTML = `<span class="gel"><b>${NOMES[a]}</b></span>`; l.tabIndex = -1; etq.append(l); }
   const larg = {}, mede = () => { for (const a in et) larg[a] = et[a].offsetWidth; }; mede(); addEventListener('resize', mede);
   cena = await criarCena({ canvas: $('#cena'), itens: LISTAS, aoEscolher: (a, it) => { const i = it ? LISTAS[a].indexOf(it) : -1; location.hash = i >= 0 ? `${a}/${i + 1}` : a; },
