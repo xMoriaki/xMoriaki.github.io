@@ -77,11 +77,11 @@ export async function criarCena({ canvas, itens, aoEscolher, aoPassar, aoQuadro,
     visor(0);
     [x, w, h] = cx('thumbs'); x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.drawImage(C, cw, ch, cw, ch, 0, (h - w * 9 / 16) / 2, w, w * 9 / 16); x.fillStyle = '#86e750'; x.fillRect(6, 6, 16, 7); ap.thumbs.ct.needsUpdate = true; }
 
-  // visor do celular: o smile do aparelho e, de vez em quando, os shorts passando como se alguém deslizasse o dedo
-  let cenaVisor = -1; function visor(agora) { const N = 4, t = agora % (3 + N * 1.7), k = t < 3 ? 0 : 1 + (t - 3) / 1.7, i = Math.floor(k), q = Math.min(1, (k - i) * 5), parado = q >= 1 || !i, chave = parado ? i : -2; if (chave === cenaVisor && parado) return; cenaVisor = chave;
-    const a = ap.shorts, x = a.c.getContext('2d'), w = a.c.width, h = a.c.height, Vt = verticais.image, vw = Vt.width / 7, im = a.malha.material.map.image, e = im.width / 1344;
-    const pinta = (j, y) => { if (!j) x.drawImage(im, 159 * e, 200 * e, 123 * e, 142 * e, 0, y, w, h); else { const alt = vw * h / w; x.drawImage(Vt, (j - 1) % 7 * vw, Vt.height * .55 - alt / 2, vw, alt, 0, y, w, h); x.fillStyle = '#fff'; for (const f of [.52, .66, .8]) { x.beginPath(); x.arc(w - 26, y + h * f, 13, 0, 7); x.fill(); } } };
-    const s = 1 - (1 - q) ** 3; if (i && !parado) pinta(i - 1, -h * s); pinta(i, i ? h * (1 - s) : 0); a.ct.needsUpdate = true; }
+  // visor do celular: os shorts passando como se alguém deslizasse o dedo
+  let cenaVisor = -1; function visor(agora) { const N = 7, k = agora / 2.2 % N, i = Math.floor(k), q = agora < 2.2 ? 1 : Math.min(1, (k - i) * 6.5), parado = q >= 1, chave = parado ? i : -2; if (chave === cenaVisor && parado) return; cenaVisor = chave;
+    const a = ap.shorts, x = a.c.getContext('2d'), w = a.c.width, h = a.c.height, Vt = verticais.image, vw = Vt.width / N, alt = vw * h / w;
+    const pinta = (j, y) => { x.drawImage(Vt, j * vw, Vt.height * .55 - alt / 2, vw, alt, 0, y, w, h); x.fillStyle = '#fff'; for (const f of [.52, .66, .8]) { x.beginPath(); x.arc(w - 26, y + h * f, 13, 0, 7); x.fill(); } };
+    const s = 1 - (1 - q) ** 3; if (!parado) pinta((i + N - 1) % N, -h * s); pinta(i, h * (1 - s)); a.ct.needsUpdate = true; }
 
   telinhas();
 
