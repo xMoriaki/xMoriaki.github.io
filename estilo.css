@@ -143,3 +143,17 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke
 @media(max-width:350px){#hora{display:none}#barra .ic{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(min-aspect-ratio:1/1){body{background-image:url(img/espera-deitado.jpg?v=12)}}
+/* ---------- celular: vídeo na tela toda (classe `tudo` no body, posta por js/telas.js) */
+.sai-tudo{display:none}
+body.tudo #tela{left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:60;border-radius:0!important;clip-path:none!important;transition:none;background:#000}body.tudo #barra,body.tudo #casca,body.tudo #lista{visibility:hidden}body.tudo #tela::after{display:none}
+body.tudo .palco{position:fixed;inset:0;z-index:5;width:100cqw;height:100cqh;max-height:none;margin:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}body.tudo .palco>iframe,body.tudo .palco>video{margin:auto;width:min(100cqw,177.78cqh);height:min(100cqh,56.25cqw)}
+body.tudo .sai-tudo{display:grid;place-items:center;position:absolute;inset:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) auto auto;z-index:6;width:46px;height:46px;border-radius:50%;color:#fff;background:#0b1c2cb8;border:1px solid #ffffff8c}
+@media(orientation:portrait) and (max-width:640px){body.tudo .palco{inset:50% auto auto 50%;width:100cqh;height:100cqw;transform:translate(-50%,-50%) rotate(90deg)}body.tudo .palco>iframe,body.tudo .palco>video{width:min(100cqh,177.78cqw);height:min(100cqw,56.25cqh)}body.tudo .sai-tudo{inset:max(8px,env(safe-area-inset-top,0px)) auto auto calc(50% - 23px)}}
+/* sem faixa preta ao lado do vídeo, o X vai para a beirada do meio, onde o player do YouTube não tem botão */
+@media(orientation:landscape) and (max-aspect-ratio:11/5){body.tudo .sai-tudo{inset:calc(50% - 23px) auto auto max(8px,env(safe-area-inset-left,0px))}}
+/* em pé, o vídeo fica no topo enquanto a lista rola; deitado, a barra de baixo dá lugar ao conteúdo */
+@container (max-width:560px) and (min-height:480px){.assistir{display:contents}.assistir>*{flex:none}.assistir>.palco{position:sticky;top:-11px;z-index:4}}
+@media(orientation:landscape) and (max-height:480px) and (pointer:coarse){body.dentro{--barra:0px;--pe:0px}body.dentro #barra{display:none}}
+@media(max-width:640px){.info .acoes>.vidro{flex:1 1 auto;justify-content:center;padding-inline:12px;white-space:nowrap}}
+@media(pointer:fine) and (min-width:761px){.acoes .cheio,#menu .m-cheia{display:none}}
+#menu .m-dica{padding:9px 11px;border-radius:6px;background:#e3f2ff;font-size:14.5px}.m-cheia{display:flex;align-items:center;gap:9px;width:100%;font-size:inherit}.m-cheia svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
