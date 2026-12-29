@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moriaki, video editor</title>
+<meta name="description" content="Moriaki’s portfolio: long-form videos, shorts and thumbnails for gaming creators.">
+<meta property="og:type" content="website"><meta property="og:title" content="Moriaki, video editor"><meta property="og:description" content="Long-form gameplay edits, shorts and thumbnails for gaming creators.">
+<meta property="og:url" content="https://xmoriaki.github.io/"><meta property="og:image" content="https://xmoriaki.github.io/img/cartao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://xmoriaki.github.io/">
+<meta name="theme-color" content="#2f6fc0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%230c71c6'/><path d='M3 12V4l5 5 5-5v8' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="estilo.css"><link rel="modulepreload" href="vendor/three.min.js"><link rel="preload" href="modelos/aparelhos.glb?v=4" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.min.js"}}</script>
+</head>
+<body>
+<noscript><p style="position:fixed;inset:20px;color:#fff;font-size:20px">This portfolio needs JavaScript to run. Please turn it on and reload.</p></noscript>
+<canvas id="cena" aria-hidden="true"></canvas>
+<header id="topo"><h1></h1><p></p></header>
+<div id="etiquetas"></div>
+<div id="dica" role="status"></div>
+<div id="casca" aria-hidden="true" hidden></div>
+<main id="tela" hidden></main>
+<div id="menu" hidden></div>
+<nav id="barra" aria-label="Work">
+  <button id="orbe" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V6l7 7 7-7v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+  <a href="#videos" data-alvo="videos"><i class="ic pc"></i>Videos</a><a href="#shorts" data-alvo="shorts"><i class="ic cel"></i>Shorts</a><a href="#thumbs" data-alvo="thumbs"><i class="ic cam"></i>Thumbnails</a>
+  <div id="bandeja"><div id="redes"></div>
+  <button id="toca" aria-label="My playlist" title="My playlist" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500" fill="currentColor"/><circle cx="16.500" cy="15.500" r="2.500" fill="currentColor"/></svg></button>
+  <button id="som" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="onda" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/><path class="xis" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <time id="hora"></time></div>
+</nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
