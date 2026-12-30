@@ -1,15 +1,15 @@
-import { nome, chamada, mural } from '../dados.js?v=b79638fe';
-import { CASCAS } from './cascas.js?v=b79638fe';
-import { LISTAS, montar, menu } from './telas.js?v=b79638fe';
-import { som, alterna, estaMudo } from './som.js?v=b79638fe';
-import { montarRedes } from './redes.js?v=b79638fe';
-import { imagem } from './viva.js?v=b79638fe'; import { animarNome } from './nome.js?v=b79638fe';
+import { nome, chamada, mural } from '../dados.js?v=0506a9aa';
+import { CASCAS } from './cascas.js?v=0506a9aa';
+import { LISTAS, montar, menu } from './telas.js?v=0506a9aa';
+import { som, alterna, estaMudo } from './som.js?v=0506a9aa';
+import { montarRedes } from './redes.js?v=0506a9aa';
+import { imagem } from './viva.js?v=0506a9aa'; import { animarNome } from './nome.js?v=0506a9aa';
 const $ = s => document.querySelector(s), tela = $('#tela'), casca = $('#casca'), dica = $('#dica'), etq = $('#etiquetas'), barra = $('#barra'), orbe = $('#orbe'), men = $('#menu'), NOMES = { videos: 'Videos', shorts: 'Shorts', thumbs: 'Thumbnails' };
-$('#topo h1').append(imagem(Object.assign(new Image(), { src: 'img/nome.webp?v=b79638fe', alt: nome, width: 1033, height: 240 }))); $('#topo p').append(imagem(Object.assign(new Image(), { src: 'img/frase.webp?v=b79638fe', alt: chamada, width: 920, height: 114 }))); // Comic Sans em imagem: celular não tem a fonte (refs/nome/pecas.py refaz)
+$('#topo h1').append(imagem(Object.assign(new Image(), { src: 'img/nome.webp?v=0506a9aa', alt: nome, width: 1033, height: 240 }))); $('#topo p').append(imagem(Object.assign(new Image(), { src: 'img/frase.webp?v=0506a9aa', alt: chamada, width: 920, height: 114 }))); // Comic Sans em imagem: celular não tem a fonte (refs/nome/pecas.py refaz)
 const hora = () => { $('#hora').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }; hora(); setInterval(hora, 15000);
 const abreMenu = v => { if (men.hidden === v) som(v ? 'menu' : 'fecha'); men.hidden = !v; orbe.setAttribute('aria-expanded', v); }; menu(men, () => abreMenu(false)); orbe.onclick = () => abreMenu(men.hidden); addEventListener('pointerdown', e => { if (!men.hidden && !e.target.closest('#menu,#orbe')) abreMenu(false); });
 const bSom = $('#som'), pinta = () => { bSom.setAttribute('aria-pressed', !estaMudo()); bSom.title = estaMudo() ? 'Sound off' : 'Sound on'; }; pinta(); bSom.onclick = () => { alterna(); pinta(); };
-$('#toca').onclick = async () => { const { alternar } = await import('./playlist.js?v=b79638fe'); abreMenu(false); alternar(); };
+$('#toca').onclick = async () => { const { alternar } = await import('./playlist.js?v=0506a9aa'); abreMenu(false); alternar(); };
 // Som de passar o mouse: um por entrada, venha de onde vier. O aparelho do morro, a etiqueta dele e o botão da barra são a mesma coisa (mesma chave), então ir de um para o outro não repete
 const TOM = { videos: .92, shorts: 1.08, thumbs: 1.24 }; let emCima = null, antes = null, saiu = 0, mx = -1, my = -1;
 function pisar(chave, quieto) { if (chave === emCima) return; const agora = performance.now(); if (emCima) { antes = emCima; saiu = agora; } emCima = chave; if (!chave || quieto || chave === antes && agora - saiu < 260) return; som('passa', { canal: 'passar', sempre: true, tom: TOM[chave] || 1, vol: TOM[chave] ? 2.4 : 1.3 }); }
@@ -21,7 +21,7 @@ const LIGA = { videos: 'pc', shorts: 'celular', thumbs: 'camera' };
 let cena = null, alvo = null, vista = null, vez = 0; const pequeno = () => innerWidth < 760 || innerHeight < 480;
 const ler = () => { const [a, n] = location.hash.slice(1).split('/'); if (!LISTAS[a]) return [null, null]; const i = parseInt(n, 10) - 1; return [a, LISTAS[a][i] ? i : null]; };
 function encaixar(r, a) { // no computador a página fica dentro da tela do aparelho; no celular ela cresce até ocupar tudo
-  const cheio = pequeno() || !r; tela.classList.toggle('cheia', cheio); casca.hidden = cheio; if (!cheio) { const [x, y, w, h] = CASCAS[a]; casca.style.cssText = `left:${r.x - x * r.w}px;top:${r.y - y * r.h}px;width:${w * r.w}px;height:${h * r.h}px;background-image:url(img/casca_${a}.webp?v=b79638fe)`; } if (cheio) { tela.style.cssText = r ? `--c:${Math.max(0, r.y)}px ${Math.max(0, innerWidth - r.x - r.w)}px ${Math.max(0, innerHeight - r.y - r.h)}px ${Math.max(0, r.x)}px` : '--c:45% 45% 45% 45%'; } else tela.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; }
+  const cheio = pequeno() || !r; tela.classList.toggle('cheia', cheio); casca.hidden = cheio; if (!cheio) { const [x, y, w, h] = CASCAS[a]; casca.style.cssText = `left:${r.x - x * r.w}px;top:${r.y - y * r.h}px;width:${w * r.w}px;height:${h * r.h}px;background-image:url(img/casca_${a}.webp?v=0506a9aa)`; } if (cheio) { tela.style.cssText = r ? `--c:${Math.max(0, r.y)}px ${Math.max(0, innerWidth - r.x - r.w)}px ${Math.max(0, innerHeight - r.y - r.h)}px ${Math.max(0, r.x)}px` : '--c:45% 45% 45% 45%'; } else tela.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`; }
 async function rota() {
   const [a, i] = ler(), eu = ++vez; if (a && !vista && !navigator.connection?.saveData) for (const it of LISTAS[a].slice(0, 8)) new Image().src = a === 'thumbs' && it.mini || it.capa; // as capas descem durante a viagem da câmera
   abreMenu(false); barra.querySelectorAll('a').forEach(l => l.dataset.alvo === a ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current')); document.body.classList.toggle('dentro', !!a); document.body.dataset.tela = a || '';
@@ -37,7 +37,7 @@ addEventListener('hashchange', rota); addEventListener('keydown', e => { if (e.k
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (alvo && vista && cena) encaixar(cena.retangulo(alvo), alvo); }, 120); });
 try {
   if (location.search.includes('leve')) throw new Error('versão leve pedida no endereço');
-  const { criarCena } = await import('./cena.js?v=b79638fe'), et = {}; let px = 0, py = 0, some = 0, ate = 0; addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, true);
+  const { criarCena } = await import('./cena.js?v=0506a9aa'), et = {}; let px = 0, py = 0, some = 0, ate = 0; addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, true);
   for (const a in NOMES) { const l = et[a] = document.createElement('a'); l.href = '#' + a; l.innerHTML = `<span class="gel"><b>${NOMES[a]}</b></span>`; l.tabIndex = -1; etq.append(l); }
   const larg = {}, mede = () => { for (const a in et) larg[a] = et[a].offsetWidth; }; mede(); addEventListener('resize', mede);
   cena = await criarCena({ canvas: $('#cena'), itens: { ...LISTAS, mural }, aoEscolher: (a, it) => { const i = it ? LISTAS[a].indexOf(it) : -1; location.hash = i >= 0 ? `${a}/${i + 1}` : a; },
