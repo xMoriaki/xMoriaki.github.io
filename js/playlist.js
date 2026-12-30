@@ -1,6 +1,6 @@
 // "My playlist": o MP3 aberto, de frente, com o player oficial do YouTube dentro da tela dele, e ao lado a lista com a cor da música que toca.
 // Regras do YouTube: player sempre à vista enquanto toca, com 200x200 no mínimo e nada por cima dele. Por isso o degradê começa logo abaixo do vídeo, e não sobre ele.
-import { playlist } from '../dados.js?v=fccb3eff'; import { som } from './som.js?v=fccb3eff';
+import { playlist } from '../dados.js?v=420d5fcc'; import { som } from './som.js?v=420d5fcc';
 const e = (t, a = {}, ...f) => { const n = document.createElement(t); for (const [k, v] of Object.entries(a)) k.startsWith('on') ? n.addEventListener(k.slice(2), v) : n.setAttribute(k, v); n.append(...f); return n; };
 const ico = (d, cheio = true) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<path d="${d}"${cheio ? ' fill="currentColor" stroke="none"' : ''}/>`; return s; };
 const falante = () => { const s = ico('', false); s.innerHTML = '<path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="o1" d="M15.500 9a4.200 4.200 0 010 6"/><path class="o2" d="M18 6.500a8 8 0 010 11"/><path class="xis" d="M16 9.500l5 5M21 9.500l-5 5"/>'; return s; };
