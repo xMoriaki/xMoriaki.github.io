@@ -25,4 +25,4 @@ export function animarNome(h1) {
   function passo(ms) { const t = (ms - t0) / 1000; if (solta) { const v = t / .8; if (v >= 1) { solta = null; rodando = false; pinta(-1); return; } pinta(-1); estrela(solta[0], solta[1], solta[3] * .85, v); } else { if (t >= DURA + .3) { rodando = false; pinta(-1); return; } pinta(t); } requestAnimationFrame(passo); }
   function comeca(s = null) { if (rodando || some()) return; rodando = true; solta = s; requestAnimationFrame(ms => { t0 = ms; passo(ms); }); }
   arte.onload = () => { if (!mede()) return; h1.append(c); pinta(-1); base.style.opacity = 0; new ResizeObserver(() => { if (mede() && !rodando) pinta(-1); }).observe(base); const gira = () => { comeca(); setTimeout(() => comeca(ESTRELAS[chama++ * 3 % 8]), 4200); setTimeout(() => comeca(ESTRELAS[chama++ * 3 % 8]), 6200); setTimeout(gira, CICLO * 1000); }; setTimeout(gira, 700); window.__nome = { pinta, comeca, rodando: () => rodando }; };
-  arte.src = 'img/nome-pecas.webp?v=420d5fcc'; }
+  arte.src = 'img/nome-pecas.webp?v=47f997ff'; }
