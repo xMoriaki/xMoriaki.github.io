@@ -21,8 +21,8 @@ export function animarNome(h1) {
       x.save(); x.setTransform(1, 0, 0, 1, 0, 0); const vida = puxa(Math.PI * l) ** .5; x.globalCompositeOperation = 'overlay'; x.globalAlpha = .95 * vida; x.drawImage(c2, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = .3 * vida; x.drawImage(c2, 0, 0); x.restore(); }
     x.save(); x.globalCompositeOperation = 'destination-over'; x.drawImage(arte, ...Z, -40, -40, W + 80, H + 80); x.restore();
     for (const [X, Y, n, r] of ESTRELAS) { const v = (t - n) / .55; if (v > 0 && v < 1) estrela(X, Y, r, v); } }
-  const some = () => document.hidden || document.body.classList.contains('dentro');
+  const some = () => document.hidden || /\b(dentro|voando)\b/.test(document.body.className);
   function passo(ms) { const t = (ms - t0) / 1000; if (solta) { const v = t / .8; if (v >= 1) { solta = null; rodando = false; pinta(-1); return; } pinta(-1); estrela(solta[0], solta[1], solta[3] * .85, v); } else { if (t >= DURA + .3) { rodando = false; pinta(-1); return; } pinta(t); } requestAnimationFrame(passo); }
   function comeca(s = null) { if (rodando || some()) return; rodando = true; solta = s; requestAnimationFrame(ms => { t0 = ms; passo(ms); }); }
   arte.onload = () => { if (!mede()) return; h1.append(c); pinta(-1); base.style.opacity = 0; new ResizeObserver(() => { if (mede() && !rodando) pinta(-1); }).observe(base); const gira = () => { comeca(); setTimeout(() => comeca(ESTRELAS[chama++ * 3 % 8]), 4200); setTimeout(() => comeca(ESTRELAS[chama++ * 3 % 8]), 6200); setTimeout(gira, CICLO * 1000); }; setTimeout(gira, 700); window.__nome = { pinta, comeca, rodando: () => rodando }; };
-  arte.src = 'img/nome-pecas.webp?v=47f997ff'; }
+  arte.src = 'img/nome-pecas.webp?v=cb797ae6'; }
